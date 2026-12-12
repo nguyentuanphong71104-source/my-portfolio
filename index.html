@@ -41,10 +41,18 @@
         <li><a href="#contact" class="nav-link">CONTACT</a></li>
       </ul>
 
-      <a href="#contact" class="nav-cta">
-        <span class="status-pulse"></span>
-        <span>Available for Work</span>
-      </a>
+      <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Chuyển đổi ngôn ngữ">
+          <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+          <span class="lang-sep" aria-hidden="true">|</span>
+          <button type="button" class="lang-btn" data-lang="vi" aria-pressed="false">VI</button>
+        </div>
+
+        <a href="#contact" class="nav-cta">
+          <span class="status-pulse"></span>
+          <span data-i18n="nav.cta">Available for Work</span>
+        </a>
+      </div>
 
       <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Mở menu" aria-expanded="false">
         <span></span>
@@ -61,39 +69,41 @@
       <div class="hero-container">
         <!-- Left Context Info -->
         <div class="hero-editorial">
-          <h1 class="hero-title hero-title-upper">PORTFOLIO</h1>
+          <h1 class="hero-title hero-title-upper hero-3d-rim" data-text="PORTFOLIO">
+            <span>PORTFOLIO</span>
+          </h1>
 
-          <p class="hero-greeting">Hi, I'm Phong!</p>
-          <p class="hero-subtitle">
+          <p class="hero-greeting" data-i18n="hero.greeting">Hi, I'm Phong!</p>
+          <p class="hero-subtitle" data-i18n="hero.subtitle">
             Marketing &amp; Brand Management student at the University of Commerce, with hands-on experience
             in creative graphic, e-commerce design, and branding applications.
           </p>
 
           <div class="hero-actions">
             <a href="#projects" class="btn-glass-primary">
-              <span>Explore</span>
+              <span data-i18n="hero.explore">Explore</span>
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <path d="M8 3.5V12.5M8 12.5L4 8.5M8 12.5L12 8.5" stroke="currentColor" stroke-width="1.5"
                   stroke-linecap="round" stroke-linejoin="round" />
               </svg>
             </a>
             <a href="#about" class="btn-glass-ghost">
-              <span>About Me</span>
+              <span data-i18n="hero.aboutBtn">About Me</span>
             </a>
           </div>
 
           <div class="hero-meta-strip">
             <div class="meta-cell">
-              <span class="meta-label">LOCATION</span>
-              <span class="meta-val">Ha Noi</span>
+              <span class="meta-label" data-i18n="hero.locLabel">LOCATION</span>
+              <span class="meta-val" data-i18n="hero.locVal">Ha Noi</span>
             </div>
             <div class="meta-cell">
-              <span class="meta-label">MAJOR</span>
-              <span class="meta-val">Graphic Design</span>
+              <span class="meta-label" data-i18n="hero.majorLabel">MAJOR</span>
+              <span class="meta-val" data-i18n="hero.majorVal">Graphic Design</span>
             </div>
             <div class="meta-cell">
-              <span class="meta-label">STATUS</span>
-              <span class="meta-val highlight-ice">Open to Projects</span>
+              <span class="meta-label" data-i18n="hero.statusLabel">STATUS</span>
+              <span class="meta-val highlight-ice" data-i18n="hero.statusVal">Open to Projects</span>
             </div>
           </div>
         </div>
@@ -264,8 +274,8 @@
       <div class="section-container">
         <div class="section-header">
           <div class="section-index mono-tag">SECTION // 01</div>
-          <h2 class="section-title">ABOUT ME</h2>
-          <p class="section-lead">
+          <h2 class="section-title" data-i18n="about.title">ABOUT ME</h2>
+          <p class="section-lead" data-i18n="about.lead">
             Combining strategic marketing thinking with creative visual design to build impactful brand experiences.
           </p>
         </div>
@@ -304,16 +314,16 @@
 
               <ul class="profile-specs">
                 <li>
-                  <span class="spec-k">EXPERIENCE</span>
-                  <span class="spec-v">2+ Years</span>
+                  <span class="spec-k" data-i18n="about.expK">EXPERIENCE</span>
+                  <span class="spec-v" data-i18n="about.expV">2+ Years</span>
                 </li>
                 <li>
-                  <span class="spec-k">LANGUAGES</span>
-                  <span class="spec-v">Vietnamese, English</span>
+                  <span class="spec-k" data-i18n="about.langK">LANGUAGES</span>
+                  <span class="spec-v" data-i18n="about.langV">Vietnamese, English</span>
                 </li>
                 <li>
-                  <span class="spec-k">EDUCATION</span>
-                  <span class="spec-v">Brand Marketing</span>
+                  <span class="spec-k" data-i18n="about.eduK">EDUCATION</span>
+                  <span class="spec-v" data-i18n="about.eduV">Brand Marketing</span>
                 </li>
               </ul>
             </div>
@@ -326,7 +336,7 @@
                 <span class="mono-tag">OVERVIEW //</span>
                 <span class="glass-chip">DESIGN + BRANDING</span>
               </div>
-              <p>
+              <p data-i18n="about.bio">
                 As a Marketing &amp; Brand Management student and <strong>Graphic Designer</strong>, I bring hands-on
                 experience across brand identity, e-commerce visuals, social media campaign posts, and print/POSM
                 production.
@@ -335,11 +345,11 @@
               <div class="stats-row stats-row-2">
                 <div class="stat-box">
                   <span class="stat-number">100+</span>
-                  <span class="stat-label">Creative Projects</span>
+                  <span class="stat-label" data-i18n="about.stat1">Creative Projects</span>
                 </div>
                 <div class="stat-box">
                   <span class="stat-number">98%</span>
-                  <span class="stat-label">Client Satisfaction</span>
+                  <span class="stat-label" data-i18n="about.stat2">Client Satisfaction</span>
                 </div>
               </div>
             </div>
@@ -352,23 +362,22 @@
                 <div class="timeline-item">
                   <span class="tl-year mono-tag">7/2025 — 5/2026</span>
                   <div class="tl-body">
-                    <h4>Teady l Kitchen & Bathroom Equipment</h4>
-                    <p>Created product visuals for e-commerce, social media, and brand communication channels.</p>
+                    <h4>Teady | Kitchen &amp; Bathroom Equipment</h4>
+                    <p data-i18n="about.tl1">Created product visuals for e-commerce, social media, and brand communication channels.</p>
                   </div>
                 </div>
                 <div class="timeline-item">
                   <span class="tl-year mono-tag">1/2024 — 7/2025</span>
                   <div class="tl-body">
-                    <h4>Oras Studio l Amazon Storefront & Visual Content</h4>
-                    <p>Designed Listing and A+ contents for 20+ Amazon sellers, ensuring visual consistency and alignment with brand identity.
-                    </p>
+                    <h4>Oras Studio | Amazon Storefront &amp; Visual Content</h4>
+                    <p data-i18n="about.tl2">Designed Listing and A+ contents for 20+ Amazon sellers, ensuring visual consistency and alignment with brand identity.</p>
                   </div>
                 </div>
                 <div class="timeline-item">
                   <span class="tl-year mono-tag">1/2024 — 5/2024</span>
                   <div class="tl-body">
-                    <h4>Mingjiang l Industrial Cleaning Products</h4>
-                    <p>Collaborated on the development of visual concepts and content for products in the household goods category.</p>
+                    <h4>Mingjiang | Industrial Cleaning Products</h4>
+                    <p data-i18n="about.tl3">Collaborated on the development of visual concepts and content for products in the household goods category.</p>
                   </div>
                 </div>
               </div>
@@ -384,10 +393,10 @@
     <section id="projects" class="section-block">
       <div class="section-container">
         <div class="section-header header-split">
-          <div>
+         <div>
             <div class="section-index mono-tag">SECTION // 02</div>
-            <h2 class="section-title">Featured <span class="ice-muted">Projects</span></h2>
-            <p class="section-lead">
+            <h2 class="section-title" data-i18n="projects.title">Featured <span class="ice-muted">Projects</span></h2>
+            <p class="section-lead" data-i18n="projects.lead">
               Selected design works and visual systems crafted across branding, e-commerce, and digital media.
             </p>
           </div>
@@ -645,11 +654,7 @@
         </div>
       </div>
     </section>
-
-    <!-- =========================================================
-         SECTION 4: EXPERTISE & SKILLS
-         ========================================================= -->
-
+    
     <!-- =========================================================
          SECTION 4: EXPERTISE & SKILLS
          ========================================================= -->
@@ -657,8 +662,8 @@
       <div class="section-container">
         <div class="section-header">
           <div class="section-index mono-tag">SECTION // 03</div>
-          <h2 class="section-title">Expertise <span class="ice-muted">&amp; Skills</span></h2>
-          <p class="section-lead">
+          <h2 class="section-title" data-i18n="exp.title">Expertise <span class="ice-muted">&amp; Skills</span></h2>
+          <p class="section-lead" data-i18n="exp.lead">
             Core creative and marketing capabilities developed through academic training and real-world design
             execution.
           </p>
@@ -671,8 +676,8 @@
               <span class="exp-num mono-tag">01</span>
               <span class="exp-icon" aria-hidden="true">◈</span>
             </div>
-            <h3>Branding &amp; Visual Identity</h3>
-            <p>
+            <h3 data-i18n="exp.c1Title">Branding &amp; Visual Identity</h3>
+            <p data-i18n="exp.c1Desc">
               Building cohesive brand systems, logos, typography hierarchies, and visual guidelines that strengthen
               brand recognition across touchpoints.
             </p>
@@ -684,8 +689,8 @@
               <span class="exp-num mono-tag">02</span>
               <span class="exp-icon" aria-hidden="true">⌘</span>
             </div>
-            <h3>E-commerce Design</h3>
-            <p>
+            <h3 data-i18n="exp.c2Title">E-commerce Design</h3>
+            <p data-i18n="exp.c2Desc">
               Designing conversion-focused product visuals, storefront banners, key visual frames, and promotional
               layouts tailored for online marketplaces.
             </p>
@@ -697,8 +702,8 @@
               <span class="exp-num mono-tag">03</span>
               <span class="exp-icon" aria-hidden="true">✦</span>
             </div>
-            <h3>Social Media &amp; Campaign Posts</h3>
-            <p>
+            <h3 data-i18n="exp.c3Title">Social Media &amp; Campaign Posts</h3>
+            <p data-i18n="exp.c3Desc">
               Crafting scroll-stopping social media visuals, seasonal campaign key visuals, and consistent content
               templates aligned with marketing goals.
             </p>
@@ -710,8 +715,8 @@
               <span class="exp-num mono-tag">04</span>
               <span class="exp-icon" aria-hidden="true">◎</span>
             </div>
-            <h3>Print &amp; POSM Design</h3>
-            <p>
+            <h3 data-i18n="exp.c4Title">Print &amp; POSM Design</h3>
+            <p data-i18n="exp.c4Desc">
               Producing print-ready packaging, standees, brochures, and point-of-sale materials with precise color
               profiles and production layout specs.
             </p>
