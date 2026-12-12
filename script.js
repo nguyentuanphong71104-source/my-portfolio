@@ -57,6 +57,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initDossierTilt();
   initDossierInteractive();
   initNavigation();
+  initLanguageSwitcher();
   initScrollReveal();
   initProjectFilters();
   initProjectCarousel();
@@ -567,4 +568,202 @@ function initStatCounters() {
   );
 
   statNumbers.forEach((num) => observer.observe(num));
+}
+/**
+ * 9. Quick Language Switcher (EN <-> VI)
+ */
+const I18N_DICTIONARY = {
+  en: {
+    'nav.cta': 'Available for Work',
+    'hero.greeting': "Hi, I'm Phong!",
+    'hero.subtitle':
+      'Marketing & Brand Management student at the University of Commerce, with hands-on experience in creative graphic, e-commerce design, and branding applications.',
+    'hero.explore': 'Explore',
+    'hero.aboutBtn': 'About Me',
+    'hero.locLabel': 'LOCATION',
+    'hero.locVal': 'Ha Noi',
+    'hero.majorLabel': 'MAJOR',
+    'hero.majorVal': 'Graphic Design',
+    'hero.statusLabel': 'STATUS',
+    'hero.statusVal': 'Open to Projects',
+    'about.title': 'ABOUT ME',
+    'about.lead':
+      'Combining strategic marketing thinking with creative visual design to build impactful brand experiences.',
+    'about.expK': 'EXPERIENCE',
+    'about.expV': '2+ Years',
+    'about.langK': 'LANGUAGES',
+    'about.langV': 'Vietnamese, English',
+    'about.eduK': 'EDUCATION',
+    'about.eduV': 'Brand Marketing',
+    'about.bio':
+      'As a Marketing & Brand Management student and <strong>Graphic Designer</strong>, I bring hands-on experience across brand identity, e-commerce visuals, social media campaign posts, and print/POSM production.',
+    'about.stat1': 'Creative Projects',
+    'about.stat2': 'Client Satisfaction',
+    'about.tl1':
+      'Created product visuals for e-commerce, social media, and brand communication channels.',
+    'about.tl2':
+      'Designed Listing and A+ contents for 20+ Amazon sellers, ensuring visual consistency and alignment with brand identity.',
+    'about.tl3':
+      'Collaborated on the development of visual concepts and content for products in the household goods category.',
+    'projects.title': 'Featured <span class="ice-muted">Projects</span>',
+    'projects.lead':
+      'Selected design works and visual systems crafted across branding, e-commerce, and digital media.',
+    'exp.title': 'Expertise <span class="ice-muted">&amp; Skills</span>',
+    'exp.lead':
+      'Core creative and marketing capabilities developed through academic training and real-world design execution.',
+    'exp.c1Title': 'Branding & Visual Identity',
+    'exp.c1Desc':
+      'Building cohesive brand systems, logos, typography hierarchies, and visual guidelines that strengthen brand recognition across touchpoints.',
+    'exp.c2Title': 'E-commerce Design',
+    'exp.c2Desc':
+      'Designing conversion-focused product visuals, storefront banners, key visual frames, and promotional layouts tailored for online marketplaces.',
+    'exp.c3Title': 'Social Media & Campaign Posts',
+    'exp.c3Desc':
+      'Crafting scroll-stopping social media visuals, seasonal campaign key visuals, and consistent content templates aligned with marketing goals.',
+    'exp.c4Title': 'Print & POSM Design',
+    'exp.c4Desc':
+      'Producing print-ready packaging, standees, brochures, and point-of-sale materials with precise color profiles and production layout specs.',
+    'contact.title': 'GET IN TOUCH',
+    'contact.lead':
+      'Have a new product in mind or looking to elevate your digital brand identity? Drop a message via the brief below.',
+    'contact.headline': 'Let’s build beyond the standard.',
+    'contact.copy':
+      'Responses within 24 business hours. Available for select freelance projects, Brand & Visual Design consulting, and creative roles.',
+    'contact.nameLabel': 'Full Name',
+    'contact.emailLabel': 'Contact Email',
+    'contact.scopeLabel': 'Project Scope',
+    'contact.opt1': 'Branding & Visual Identity',
+    'contact.opt2': 'E-commerce & Storefront Design',
+    'contact.opt3': 'Social Media & POSM Campaign',
+    'contact.msgLabel': 'Project Details',
+    'contact.submit': 'Send Project Brief'
+  },
+  vi: {
+    'nav.cta': 'Sẵn sàng nhận dự án',
+    'hero.greeting': 'Xin chào, mình là Phong!',
+    'hero.subtitle':
+      'Cử nhân Marketing Quản trị Thương hiệu (ĐH Thương mại) với kinh nghiệm thực chiến trong thiết kế đồ họa sáng tạo, hình ảnh thương mại điện tử và nhận diện thương hiệu.',
+    'hero.explore': 'Khám phá',
+    'hero.aboutBtn': 'Về mình',
+    'hero.locLabel': 'ĐỊA ĐIỂM',
+    'hero.locVal': 'Hà Nội',
+    'hero.majorLabel': 'CHUYÊN MÔN',
+    'hero.majorVal': 'Thiết kế Đồ họa',
+    'hero.statusLabel': 'TRẠNG THÁI',
+    'hero.statusVal': 'Sẵn sàng hợp tác',
+    'about.title': 'GIỚI THIỆU',
+    'about.lead':
+      'Kết hợp tư duy chiến lược Marketing với thiết kế thị giác sáng tạo để kiến tạo trải nghiệm thương hiệu ấn tượng.',
+    'about.expK': 'KINH NGHIỆM',
+    'about.expV': '2+ Năm',
+    'about.langK': 'NGÔN NGỮ',
+    'about.langV': 'Tiếng Việt, Tiếng Anh',
+    'about.eduK': 'HỌC VẤN',
+    'about.eduV': 'Marketing Thương hiệu',
+    'about.bio':
+      'Với nền tảng Marketing Quản trị Thương hiệu cùng vai trò <strong>Graphic Designer</strong>, mình có kinh nghiệm triển khai trọn vẹn từ nhận diện thương hiệu, hình ảnh sàn TMĐT, ấn phẩm truyền thông mạng xã hội đến thiết kế in ấn & POSM.',
+    'about.stat1': 'Dự án hoàn thành',
+    'about.stat2': 'Khách hàng hài lòng',
+    'about.tl1':
+      'Thiết kế hình ảnh sản phẩm cho các kênh thương mại điện tử, mạng xã hội và truyền thông thương hiệu.',
+    'about.tl2':
+      'Thiết kế bộ ảnh Listing và nội dung A+ cho hơn 20 nhà bán hàng Amazon, đảm bảo tính đồng bộ thị giác và chuẩn nhận diện thương hiệu.',
+    'about.tl3':
+      'Phối hợp xây dựng ý tưởng thị giác và nội dung hình ảnh cho các dòng sản phẩm ngành hàng gia dụng.',
+    'projects.title': 'Dự án <span class="ice-muted">Tiêu biểu</span>',
+    'projects.lead':
+      'Các dự án thiết kế và hệ thống hình ảnh chọn lọc thuộc mảng thương hiệu, thương mại điện tử và truyền thông số.',
+    'exp.title': 'Chuyên môn <span class="ice-muted">&amp; Kỹ năng</span>',
+    'exp.lead':
+      'Năng lực sáng tạo và tư duy marketing cốt lõi được tích lũy qua đào tạo chuyên ngành và triển khai dự án thực tế.',
+    'exp.c1Title': 'Nhận diện Thương hiệu',
+    'exp.c1Desc':
+      'Xây dựng hệ thống nhận diện đồng bộ từ logo, phân cấp kiểu chữ đến bộ quy chuẩn hình ảnh giúp tăng độ nhận biết thương hiệu trên mọi điểm chạm.',
+    'exp.c2Title': 'Thiết kế Thương mại Điện tử',
+    'exp.c2Desc':
+      'Thiết kế hình ảnh sản phẩm tối ưu tỷ lệ chuyển đổi, banner gian hàng, khung Key Visual và bố cục khuyến mãi chuyên biệt cho các sàn TMĐT.',
+    'exp.c3Title': 'Ấn phẩm Social & Chiến dịch',
+    'exp.c3Desc':
+      'Sáng tạo ấn phẩm mạng xã hội thu hút ánh nhìn, Key Visual chiến dịch theo mùa và hệ thống template đồng nhất với mục tiêu marketing.',
+    'exp.c4Title': 'Thiết kế In ấn & POSM',
+    'exp.c4Desc':
+      'Triển khai bao bì, standee, brochure và vật phẩm trưng bày tại điểm bán chuẩn hệ màu in ấn và thông số kỹ thuật sản xuất.',
+    'contact.title': 'LIÊN HỆ HỢP TÁC',
+    'contact.lead':
+      'Bạn đang ấp ủ sản phẩm mới hoặc muốn nâng tầm hình ảnh thương hiệu số? Hãy gửi thông tin qua biểu mẫu bên dưới.',
+    'contact.headline': 'Cùng tạo nên những thiết kế vượt chuẩn.',
+    'contact.copy':
+      'Phản hồi trong vòng 24 giờ làm việc. Sẵn sàng cho các dự án Freelance chọn lọc, tư vấn thiết kế thương hiệu và vị trí sáng tạo.',
+    'contact.nameLabel': 'Họ và tên',
+    'contact.emailLabel': 'Email liên hệ',
+    'contact.scopeLabel': 'Hạng mục dự án',
+    'contact.opt1': 'Nhận diện Thương hiệu',
+    'contact.opt2': 'Thiết kế Gian hàng & TMĐT',
+    'contact.opt3': 'Chiến dịch Social & POSM',
+    'contact.msgLabel': 'Chi tiết dự án',
+    'contact.submit': 'Gửi yêu cầu dự án'
+  }
+};
+
+function initLanguageSwitcher() {
+  const langBtns = document.querySelectorAll('.lang-btn');
+  const i18nNodes = document.querySelectorAll('[data-i18n]');
+  if (!langBtns.length || !i18nNodes.length) return;
+
+  const placeholders = {
+    en: {
+      name: 'e.g., Alex Morgan',
+      email: 'an@company.com',
+      message: 'Briefly describe your goals, scope, and estimated timeline...'
+    },
+    vi: {
+      name: 'VD: Nguyễn Văn An',
+      email: 'an@congty.com',
+      message: 'Mô tả ngắn gọn mục tiêu, phạm vi công việc và thời gian dự kiến...'
+    }
+  };
+
+  const applyLanguage = (lang) => {
+    const dict = I18N_DICTIONARY[lang] || I18N_DICTIONARY.en;
+    document.documentElement.lang = lang;
+
+    i18nNodes.forEach((el) => {
+      const key = el.dataset.i18n;
+      if (dict[key]) {
+        el.innerHTML = dict[key];
+      }
+    });
+
+    const ph = placeholders[lang] || placeholders.en;
+    const nameInput = document.getElementById('sender-name');
+    const emailInput = document.getElementById('sender-email');
+    const msgInput = document.getElementById('sender-message');
+    if (nameInput) nameInput.placeholder = ph.name;
+    if (emailInput) emailInput.placeholder = ph.email;
+    if (msgInput) msgInput.placeholder = ph.message;
+
+    langBtns.forEach((btn) => {
+      const isMatch = btn.dataset.lang === lang;
+      btn.classList.toggle('active', isMatch);
+      btn.setAttribute('aria-pressed', String(isMatch));
+    });
+
+    try {
+      localStorage.setItem('portfolio_lang', lang);
+    } catch {}
+  };
+
+  langBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      applyLanguage(btn.dataset.lang);
+    });
+  });
+
+  let savedLang = 'en';
+  try {
+    savedLang = localStorage.getItem('portfolio_lang') || 'en';
+  } catch {}
+  if (savedLang !== 'en') {
+    applyLanguage(savedLang);
+  }
 }
