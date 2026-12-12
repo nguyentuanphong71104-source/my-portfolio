@@ -2341,3 +2341,52 @@ textarea {
     font-size: 0.7rem;
   }
 }
+/* ==========================================================================
+   LANGUAGE SWITCHER (EN | VI)
+   ========================================================================== */
+.nav-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(124, 196, 212, 0.08);
+  border: 1px solid rgba(191, 234, 243, 0.2);
+}
+
+.lang-btn {
+  background: transparent;
+  border: none;
+  padding: 3px 7px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--text-dim);
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.lang-btn:hover {
+  color: var(--text-primary);
+}
+
+.lang-btn.active {
+  color: #041014;
+  background: linear-gradient(135deg, #d8f3f9 0%, #88cad9 100%);
+  box-shadow: 0 2px 10px rgba(124, 196, 212, 0.35);
+}
+
+.lang-sep {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: rgba(190, 234, 245, 0.25);
+  user-select: none;
+}
