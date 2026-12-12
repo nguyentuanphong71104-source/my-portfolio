@@ -98,17 +98,86 @@
           </div>
         </div>
 
-        <!-- Right Visual: Frosted Folder Cover + Clipped Polaroid -->
+        <!-- Right Visual: Interactive Frosted Folder Cover + Clipped Polaroid -->
         <div class="dossier-stage" id="dossier-stage">
           <div class="dossier-wrapper" id="dossier-card">
-            <!-- Stacked Paper Sheets Behind the Frosted Cover -->
+            <!-- Stacked Paper Sheets Peeking Out Behind -->
             <div class="paper-sheet sheet-back-1" aria-hidden="true"></div>
             <div class="paper-sheet sheet-back-2" aria-hidden="true"></div>
             <div class="folder-tab-right" aria-hidden="true">
               <span>01 / PROFILE</span>
             </div>
 
-            <!-- Metallic Paperclip (Top-Left) -->
+            <!-- Interior Dossier Pocket & Section Document Sheets (Revealed on Open) -->
+            <div class="dossier-interior" id="dossier-interior" aria-hidden="true">
+              <div class="dossier-interior-header">
+                <span class="mono-tag dossier-contents-label">DOSSIER // 04 SECTIONS</span>
+                <button type="button" class="dossier-close-btn" id="dossier-close-btn"
+                  aria-label="Đóng thư mục portfolio" tabindex="-1">
+                  <span>CLOSE</span>
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                    <path d="M2.5 2.5L9.5 9.5M9.5 2.5L2.5 9.5" stroke="currentColor" stroke-width="1.5"
+                      stroke-linecap="round" />
+                  </svg>
+                </button>
+              </div>
+
+              <nav class="dossier-sheets" aria-label="Điều hướng các mục trong portfolio">
+                <a href="#about" class="doc-sheet" data-sheet="0" tabindex="-1">
+                  <div class="doc-sheet-top">
+                    <span class="doc-sheet-code mono-tag">DOC 01 // PROFILE</span>
+                    <span class="doc-sheet-arrow" aria-hidden="true">↗</span>
+                  </div>
+                  <div class="doc-sheet-title">About Me</div>
+                  <p class="doc-sheet-desc">Background, 2+ yrs experience &amp; career timeline</p>
+                  <div class="doc-sheet-lines" aria-hidden="true">
+                    <span></span><span></span>
+                  </div>
+                </a>
+
+                <a href="#projects" class="doc-sheet" data-sheet="1" tabindex="-1">
+                  <div class="doc-sheet-top">
+                    <span class="doc-sheet-code mono-tag">DOC 02 // WORK</span>
+                    <span class="doc-sheet-arrow" aria-hidden="true">↗</span>
+                  </div>
+                  <div class="doc-sheet-title">Featured Projects</div>
+                  <p class="doc-sheet-desc">E-commerce listings, brand identity &amp; social visuals</p>
+                  <div class="doc-sheet-lines" aria-hidden="true">
+                    <span></span><span></span>
+                  </div>
+                </a>
+
+                <a href="#expertise" class="doc-sheet" data-sheet="2" tabindex="-1">
+                  <div class="doc-sheet-top">
+                    <span class="doc-sheet-code mono-tag">DOC 03 // SKILLS</span>
+                    <span class="doc-sheet-arrow" aria-hidden="true">↗</span>
+                  </div>
+                  <div class="doc-sheet-title">Expertise &amp; Skills</div>
+                  <p class="doc-sheet-desc">Branding, e-commerce, campaign posts &amp; print POSM</p>
+                  <div class="doc-sheet-lines" aria-hidden="true">
+                    <span></span><span></span>
+                  </div>
+                </a>
+
+                <a href="#contact" class="doc-sheet" data-sheet="3" tabindex="-1">
+                  <div class="doc-sheet-top">
+                    <span class="doc-sheet-code mono-tag">DOC 04 // BRIEF</span>
+                    <span class="doc-sheet-arrow" aria-hidden="true">↗</span>
+                  </div>
+                  <div class="doc-sheet-title">Get In Touch</div>
+                  <p class="doc-sheet-desc">Direct email, social channels &amp; project inquiry</p>
+                  <div class="doc-sheet-lines" aria-hidden="true">
+                    <span></span><span></span>
+                  </div>
+                </a>
+              </nav>
+            </div>
+
+            <!-- Hinged Front Cover Leaf (Frosted Cover + Clipped Polaroid + Paperclip) -->
+            <div class="dossier-cover-leaf" id="dossier-cover-trigger" role="button" tabindex="0"
+              aria-expanded="false" aria-controls="dossier-interior"
+              aria-label="Mở thư mục portfolio để xem các mục">
+              <!-- Metallic Paperclip (Top-Left) -->
             <div class="hardware-paperclip" aria-hidden="true">
               <svg viewBox="0 0 46 110" fill="none">
                 <defs>
@@ -167,6 +236,7 @@
                   </div>
                 </div>
               </div>
+            </div>
             </div>
 
             <!-- Metallic & Matte Black Binder Clip (Right Edge) -->
@@ -322,137 +392,263 @@
             </p>
           </div>
 
-          <!-- Filter Tabs -->
-          <div class="filter-bar" role="tablist" aria-label="Lọc dự án theo danh mục">
-            <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
-            <button class="filter-btn" data-filter="branding" role="tab" aria-selected="false">Branding</button>
-            <button class="filter-btn" data-filter="ecommerce" role="tab" aria-selected="false">E-commerce</button>
-            <button class="filter-btn" data-filter="social" role="tab" aria-selected="false">Social</button>
+          <!-- Filter Tabs + Carousel Arrows -->
+          <div class="projects-toolbar">
+            <div class="filter-bar" role="tablist" aria-label="Lọc dự án theo danh mục">
+              <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
+              <button class="filter-btn" data-filter="branding" role="tab" aria-selected="false">Branding</button>
+              <button class="filter-btn" data-filter="ecommerce" role="tab" aria-selected="false">E-commerce</button>
+              <button class="filter-btn" data-filter="social" role="tab" aria-selected="false">Social</button>
+            </div>
+
+            <div class="carousel-controls" aria-label="Điều hướng danh sách dự án">
+              <button type="button" class="carousel-arrow" id="projects-prev" aria-label="Dự án trước">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M10 3L5 8L10 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg>
+              </button>
+              <button type="button" class="carousel-arrow" id="projects-next" aria-label="Dự án tiếp theo">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg>
+              </button>
+            </div>
           </div>
         </div>
 
-        <div class="projects-grid" id="projects-grid">
-          <!-- Project 1 -->
-          <article class="project-sleeve reveal" data-category="ecommerce" data-project-id="0">
-            <div class="sleeve-backing" aria-hidden="true"></div>
-            <div class="glass-panel project-card">
-              <div class="project-thumb thumb-cyan">
-                <div class="thumb-art">
-                  <div class="art-glass-folder">
-                    <div class="art-line"></div>
-                    <div class="art-circle"></div>
+        <div class="projects-carousel">
+          <div class="projects-grid" id="projects-grid">
+            <!-- Project 1 -->
+            <article class="project-sleeve reveal" data-category="ecommerce" data-project-id="0">
+              <div class="sleeve-backing" aria-hidden="true"></div>
+              <div class="glass-panel project-card">
+                <div class="project-thumb thumb-cyan">
+                  <div class="thumb-art">
+                    <div class="art-glass-folder">
+                      <div class="art-line"></div>
+                      <div class="art-circle"></div>
+                    </div>
                   </div>
+                  <img src="assets/2894d324-128e-404e-895d-4ce952fe7b73.jfif" alt="PROJECT 01 — Branding &amp; Visual Identity" class="project-thumb-img" onerror="this.remove()" />
                 </div>
-                <!-- Thay ảnh minh họa dự án 01 tại src=""assets\2894d324-128e-404e-895d-4ce952fe7b73.jfif"" -->
-                <img src="assets/2894d324-128e-404e-895d-4ce952fe7b73.jfif" alt="PROJECT 01 — Branding &amp; Visual Identity" class="project-thumb-img" onerror="this.remove()" />
-              </div>
 
-              <div class="project-body">
-                <h3 class="project-title">SHOPPEE LISTING - ERGONOMIC PILLOW</h3>
-                <p class="project-desc">E-Commerce</p>
-                <!-- Gắn link Behance của dự án 01 vào href bên dưới -->
-                <a class="project-open-btn" href="https://www.behance.net/gallery/255705647/INFLATED-POOL-TABLE-AMAZON-LISTINGA-DESIGN" target="_blank" rel="noopener noreferrer">
-                  <span>Detail</span>
-                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                    <path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-                      stroke-linejoin="round" />
-                  </svg>
-                </a>
+                <div class="project-body">
+                  <h3 class="project-title">SHOPPEE LISTING - ERGONOMIC PILLOW</h3>
+                  <p class="project-desc">E-Commerce</p>
+                  <a class="project-open-btn" href="https://www.behance.net/gallery/255705647/INFLATED-POOL-TABLE-AMAZON-LISTINGA-DESIGN" target="_blank" rel="noopener noreferrer">
+                    <span>Detail</span>
+                    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                    </svg>
+                  </a>
+                </div>
               </div>
-            </div>
-          </article>
+            </article>
 
-          <!-- Project 2 -->
-          <article class="project-sleeve reveal" data-category="ecommerce" data-project-id="1">
-            <div class="sleeve-backing" aria-hidden="true"></div>
-            <div class="glass-panel project-card">
-              <div class="project-thumb thumb-slate">
-                <div class="thumb-art">
-                  <div class="art-dashboard">
-                    <div class="art-bar b1"></div>
-                    <div class="art-bar b2"></div>
-                    <div class="art-bar b3"></div>
+            <!-- Project 2 -->
+            <article class="project-sleeve reveal" data-category="ecommerce" data-project-id="1">
+              <div class="sleeve-backing" aria-hidden="true"></div>
+              <div class="glass-panel project-card">
+                <div class="project-thumb thumb-slate">
+                  <div class="thumb-art">
+                    <div class="art-dashboard">
+                      <div class="art-bar b1"></div>
+                      <div class="art-bar b2"></div>
+                      <div class="art-bar b3"></div>
+                    </div>
                   </div>
+                  <img src="assets/361c792c-58a0-436c-9462-95cff2cf0bb0.jfif" alt="PROJECT 02 — E-commerce &amp; Storefront Design" class="project-thumb-img" onerror="this.remove()" />
                 </div>
-                <!-- Thay ảnh minh họa dự án 02 tại src="assets/project-2.jpg" -->
-                <img src="assets/361c792c-58a0-436c-9462-95cff2cf0bb0.jfif" alt="PROJECT 02 — E-commerce &amp; Storefront Design" class="project-thumb-img" onerror="this.remove()" />
-              </div>
 
-              <div class="project-body">
-                <h3 class="project-title">AMAZON LISTING - DESK LAMP</h3>
-                <p class="project-desc">E-commerce</p>
-                <!-- Gắn link Behance của dự án 02 vào href bên dưới -->
-                <a class="project-open-btn" href="https://www.behance.net/gallery/227616033/AMAZON-IMAGES-TABLE-LAMP" target="_blank" rel="noopener noreferrer">
-                  <span>Detail</span>
-                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                    <path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-                      stroke-linejoin="round" />
-                  </svg>
-                </a>
+                <div class="project-body">
+                  <h3 class="project-title">AMAZON LISTING - DESK LAMP</h3>
+                  <p class="project-desc">E-commerce</p>
+                  <a class="project-open-btn" href="https://www.behance.net/gallery/227616033/AMAZON-IMAGES-TABLE-LAMP" target="_blank" rel="noopener noreferrer">
+                    <span>Detail</span>
+                    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                    </svg>
+                  </a>
+                </div>
               </div>
-            </div>
-          </article>
+            </article>
 
-          <!-- Project 3 -->
-          <article class="project-sleeve reveal" data-category="social" data-project-id="2">
-            <div class="sleeve-backing" aria-hidden="true"></div>
-            <div class="glass-panel project-card">
-              <div class="project-thumb thumb-ice">
-                <div class="thumb-art">
-                  <div class="art-orb-ring">
-                    <div class="orb-core"></div>
+            <!-- Project 3 -->
+            <article class="project-sleeve reveal" data-category="social" data-project-id="2">
+              <div class="sleeve-backing" aria-hidden="true"></div>
+              <div class="glass-panel project-card">
+                <div class="project-thumb thumb-ice">
+                  <div class="thumb-art">
+                    <div class="art-orb-ring">
+                      <div class="orb-core"></div>
+                    </div>
                   </div>
+                  <img src="assets/ae1923b5-8bde-4429-af73-f3bc8212e942.png" alt="PROJECT 03 — Brand &amp; Packaging System" class="project-thumb-img" onerror="this.remove()" />
                 </div>
-                <!-- Thay ảnh minh họa dự án 03 tại src="assets/project-3.jpg" -->
-                <img src="assets/ae1923b5-8bde-4429-af73-f3bc8212e942.png" alt="PROJECT 03 — Brand &amp; Packaging System" class="project-thumb-img" onerror="this.remove()" />
-              </div>
 
-              <div class="project-body">
-                <h3 class="project-title">DOMICA WEBSITE BANNER</h3>
-                <p class="project-desc">Social media</p>
-                <!-- Gắn link Behance của dự án 03 vào href bên dưới -->
-                <a class="project-open-btn" href="https://www.behance.net/gallery/245622177/DOMICA-POSTER" target="_blank" rel="noopener noreferrer">
-                  <span>Detail</span>
-                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                    <path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-                      stroke-linejoin="round" />
-                  </svg>
-                </a>
+                <div class="project-body">
+                  <h3 class="project-title">DOMICA WEBSITE BANNER</h3>
+                  <p class="project-desc">Social media</p>
+                  <a class="project-open-btn" href="https://www.behance.net/gallery/245622177/DOMICA-POSTER" target="_blank" rel="noopener noreferrer">
+                    <span>Detail</span>
+                    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                    </svg>
+                  </a>
+                </div>
               </div>
-            </div>
-          </article>
+            </article>
 
-          <!-- Project 4 -->
-          <article class="project-sleeve reveal" data-category="social" data-project-id="3">
-            <div class="sleeve-backing" aria-hidden="true"></div>
-            <div class="glass-panel project-card">
-              <div class="project-thumb thumb-deep">
-                <div class="thumb-art">
-                  <div class="art-nodes">
-                    <span></span><span></span><span></span>
+            <!-- Project 4 -->
+            <article class="project-sleeve reveal" data-category="social" data-project-id="3">
+              <div class="sleeve-backing" aria-hidden="true"></div>
+              <div class="glass-panel project-card">
+                <div class="project-thumb thumb-deep">
+                  <div class="thumb-art">
+                    <div class="art-nodes">
+                      <span></span><span></span><span></span>
+                    </div>
                   </div>
+                  <img src="assets/6902f81b-c17b-4952-a9f5-4aade742d4d3.png" alt="PROJECT 04 — Social Media &amp; POSM Campaign" class="project-thumb-img" onerror="this.remove()" />
                 </div>
-                <!-- Thay ảnh minh họa dự án 04 tại src="assets/project-4.jpg" -->
-                <img src="assets/6902f81b-c17b-4952-a9f5-4aade742d4d3.png" alt="PROJECT 04 — Social Media &amp; POSM Campaign" class="project-thumb-img" onerror="this.remove()" />
-              </div>
 
-              <div class="project-body">
-                <h3 class="project-title">KITCHEN & BATHROOM EQUIPMENT POSTER</h3>
-                <p class="project-desc">Social Media</p>
-                <!-- Gắn link Behance của dự án 04 vào href bên dưới -->
-                <a class="project-open-btn" href="https://www.behance.net/gallery/245621455/TEADY-SOCIAL-POSTS" target="_blank" rel="noopener noreferrer">
-                  <span>Detail</span>
-                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                    <path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-                      stroke-linejoin="round" />
-                  </svg>
-                </a>
+                <div class="project-body">
+                  <h3 class="project-title">KITCHEN & BATHROOM EQUIPMENT POSTER</h3>
+                  <p class="project-desc">Social Media</p>
+                  <a class="project-open-btn" href="https://www.behance.net/gallery/245621455/TEADY-SOCIAL-POSTS" target="_blank" rel="noopener noreferrer">
+                    <span>Detail</span>
+                    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                    </svg>
+                  </a>
+                </div>
               </div>
-            </div>
-          </article>
+            </article>
+
+          <!-- Project 5 -->
+            <article class="project-sleeve reveal" data-category="branding" data-project-id="4">
+              <div class="sleeve-backing" aria-hidden="true"></div>
+              <div class="glass-panel project-card">
+                <div class="project-thumb thumb-cyan">
+                  <div class="thumb-art">
+                    <div class="art-glass-folder">
+                      <div class="art-line"></div>
+                      <div class="art-circle"></div>
+                    </div>
+                  </div>
+                  <img src="assets/272243230902029.Y3JvcCwxNjE2LDEyNjQsMCww.jpg" alt="PROJECT 05 — Brand Identity" class="project-thumb-img" onerror="this.remove()" />
+                </div>
+
+                <div class="project-body">
+                  <h3 class="project-title">GENE PET BRANDING</h3>
+                  <p class="project-desc">Branding</p>
+                  <a class="project-open-btn" href="https://www.behance.net/gallery/230902029/GENEPET-BRANDING" target="_blank" rel="noopener noreferrer">
+                    <span>Detail</span>
+                    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Project 6 -->
+            <article class="project-sleeve reveal" data-category="ecommerce" data-project-id="5">
+              <div class="sleeve-backing" aria-hidden="true"></div>
+              <div class="glass-panel project-card">
+                <div class="project-thumb thumb-slate">
+                  <div class="thumb-art">
+                    <div class="art-dashboard">
+                      <div class="art-bar b1"></div>
+                      <div class="art-bar b2"></div>
+                      <div class="art-bar b3"></div>
+                    </div>
+                  </div>
+                  <img src="assets/153262227614581.Y3JvcCwyNTYwLDIwMDIsMCww.jpg" alt="PROJECT 06 — Amazon A+ Content" class="project-thumb-img" onerror="this.remove()" />
+                </div>
+
+                <div class="project-body">
+                  <h3 class="project-title">HAIR STEAMING LISTING</h3>
+                  <p class="project-desc">E-commerce</p>
+                  <a class="project-open-btn" href="https://www.behance.net/gallery/227614581/AMZ-LISTING-IMAGES-HAIR-STEAMING-CAP" target="_blank" rel="noopener noreferrer">
+                    <span>Detail</span>
+                    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Project 7 -->
+            <article class="project-sleeve reveal" data-category="social" data-project-id="6">
+              <div class="sleeve-backing" aria-hidden="true"></div>
+              <div class="glass-panel project-card">
+                <div class="project-thumb thumb-ice">
+                  <div class="thumb-art">
+                    <div class="art-orb-ring">
+                      <div class="orb-core"></div>
+                    </div>
+                  </div>
+                  <img src="assets/b563f1245623017.Y3JvcCwyNTQxLDE5ODcsMTMyLDU2.png" alt="PROJECT 07 — Packaging Design" class="project-thumb-img" onerror="this.remove()" />
+                </div>
+
+                <div class="project-body">
+                  <h3 class="project-title">MINGJIANG SOCIAL POSTS</h3>
+                  <p class="project-desc">Social Media</p>
+                  <a class="project-open-btn" href="https://www.behance.net/gallery/245623017/MINGJIANG-SOCIAL-POSTS" target="_blank" rel="noopener noreferrer">
+                    <span>Detail</span>
+                    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Project 8 -->
+            <article class="project-sleeve reveal" data-category="ecommerce" data-project-id="7">
+              <div class="sleeve-backing" aria-hidden="true"></div>
+              <div class="glass-panel project-card">
+                <div class="project-thumb thumb-deep">
+                  <div class="thumb-art">
+                    <div class="art-nodes">
+                      <span></span><span></span><span></span>
+                    </div>
+                  </div>
+                  <img src="assets/aeaf79227438739.Y3JvcCwzMzY3LDI2MzMsMCww.png" alt="PROJECT 08 — Campaign Key Visual" class="project-thumb-img" onerror="this.remove()" />
+                </div>
+
+                <div class="project-body">
+                  <h3 class="project-title">OPEN EAR LISTING &amp; A+ CONTENT</h3>
+                  <p class="project-desc">Social Media</p>
+                  <a class="project-open-btn" href="https://www.behance.net/gallery/227438739/LISTING-A-CONTENT-AMAZON-OPEN-EAR" target="_blank" rel="noopener noreferrer">
+                    <span>Detail</span>
+                    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </article>
+          </div>
         </div>
       </div>
     </section>
+
+    <!-- =========================================================
+         SECTION 4: EXPERTISE & SKILLS
+         ========================================================= -->
 
     <!-- =========================================================
          SECTION 4: EXPERTISE & SKILLS
@@ -564,12 +760,14 @@
 
               <div class="method-item">
                 <span class="method-label mono-tag">LOCATION</span>
-                <span class="method-value">Ha Noi · GMT+7</span>
+                <span class="method-value">HA NOI · GMT+7</span>
               </div>
             </div>
 
             <div class="social-links">
-              <a href="https://www.behance.net/hngphong3" target="_blank" rel="noopener noreferrer" class="social-pill">Behance ↗</a>
+              <a href="https://behance.net" target="_blank" rel="noopener noreferrer" class="social-pill">Behance ↗</a>
+              <a href="https://dribbble.com" target="_blank" rel="noopener noreferrer" class="social-pill">Dribbble
+                ↗</a>
               <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-pill">LinkedIn
                 ↗</a>
               <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-pill">Facebook

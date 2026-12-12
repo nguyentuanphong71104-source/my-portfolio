@@ -55,13 +55,14 @@ const PROJECT_DETAILS = [
 
 document.addEventListener('DOMContentLoaded', () => {
   initDossierTilt();
+  initDossierInteractive();
   initNavigation();
   initScrollReveal();
   initProjectFilters();
+  initProjectCarousel();
   initProjectModal();
   initContactActions();
 });
-
 /**
 - 1. Interactive 3D Tilt & Specular Sheen on the Hero Frosted Cover
  */
@@ -83,16 +84,103 @@ function initDossierTilt() {
     const clampedX = Math.max(0, Math.min(1, x));
     const clampedY = Math.max(0, Math.min(1, y));
 
-    const rotateY = (clampedX - 0.5) * 14;
-    const rotateX = (0.5 - clampedY) * 12;
+    const isOpen = card.classList.contains('is-open');
+    const maxY = isOpen ? 5 : 14;
+    const maxX = isOpen ? 4 : 12;
 
-    card.style.transform = `rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
+    const rotateY = (clampedX - 0.5) * maxY;
+    const rotateX = (0.5 - clampedY) * maxX;
+
+    card.style.setProperty('--tilt-x', `${rotateX.toFixed(2)}deg`);
+    card.style.setProperty('--tilt-y', `${rotateY.toFixed(2)}deg`);
     sheen.style.background = `radial-gradient(circle at ${(clampedX * 100).toFixed(1)}% ${(clampedY * 100).toFixed(1)}%, rgba(235, 252, 255, 0.34) 0%, rgba(130, 206, 224, 0.1) 32%, transparent 62%)`;
   });
 
   stage.addEventListener('mouseleave', () => {
-    card.style.transform = 'rotateX(0deg) rotateY(0deg)';
+    card.style.setProperty('--tilt-x', '0deg');
+    card.style.setProperty('--tilt-y', '0deg');
     sheen.style.background = 'radial-gradient(circle at 30% 25%, rgba(235, 252, 255, 0.24) 0%, transparent 58%)';
+  });
+}
+
+/**
+- 1b. Click-to-Open Frosted Folder & Document Sheet Navigation
+ */
+function initDossierInteractive() {
+  const stage = document.getElementById('dossier-stage');
+  const card = document.getElementById('dossier-card');
+  const coverTrigger = document.getElementById('dossier-cover-trigger');
+  const interior = document.getElementById('dossier-interior');
+  const closeBtn = document.getElementById('dossier-close-btn');
+
+  if (!stage || !card || !coverTrigger || !interior) return;
+
+  const docSheets = card.querySelectorAll('.doc-sheet');
+
+  const setDossierOpen = (open) => {
+    card.classList.toggle('is-open', open);
+    stage.classList.toggle('is-open', open);
+    coverTrigger.setAttribute('aria-expanded', String(open));
+    coverTrigger.setAttribute(
+      'aria-label',
+      open ? 'Đóng thư mục portfolio' : 'Mở thư mục portfolio để xem các mục'
+    );
+    interior.setAttribute('aria-hidden', String(!open));
+
+    const tabIndexValue = open ? '0' : '-1';
+    if (closeBtn) closeBtn.setAttribute('tabindex', tabIndexValue);
+    docSheets.forEach((sheet) => sheet.setAttribute('tabindex', tabIndexValue));
+
+    if (!open) {
+      card.style.setProperty('--tilt-x', '0deg');
+      card.style.setProperty('--tilt-y', '0deg');
+    }
+  };
+
+  coverTrigger.addEventListener('click', (e) => {
+    e.stopPropagation();
+    setDossierOpen(!card.classList.contains('is-open'));
+  });
+
+  coverTrigger.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      setDossierOpen(!card.classList.contains('is-open'));
+    }
+  });
+
+  card.addEventListener('click', (e) => {
+    if (!card.classList.contains('is-open')) {
+      e.stopPropagation();
+      setDossierOpen(true);
+    }
+  });
+
+  if (closeBtn) {
+    closeBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setDossierOpen(false);
+      coverTrigger.focus();
+    });
+  }
+
+  docSheets.forEach((sheet) => {
+    sheet.addEventListener('click', (e) => {
+      e.stopPropagation();
+    });
+  });
+
+  document.addEventListener('click', (e) => {
+    if (card.classList.contains('is-open') && !card.contains(e.target)) {
+      setDossierOpen(false);
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && card.classList.contains('is-open')) {
+      setDossierOpen(false);
+      coverTrigger.focus();
+    }
   });
 }
 
@@ -161,11 +249,12 @@ function initScrollReveal() {
 }
 
 /**
-- 4. Project Category Filters
+ * 4. Project Category Filters
  */
 function initProjectFilters() {
   const filterBtns = document.querySelectorAll('.filter-btn');
   const cards = document.querySelectorAll('.project-sleeve');
+  const track = document.getElementById('projects-grid');
 
   if (!filterBtns.length || !cards.length) return;
 
@@ -183,8 +272,88 @@ function initProjectFilters() {
         const match = target === 'all' || card.dataset.category === target;
         card.classList.toggle('is-hidden', !match);
       });
+
+      if (track) {
+        track.scrollTo({ left: 0, behavior: 'smooth' });
+        track.dispatchEvent(new Event('scroll'));
+      }
     });
   });
+}
+
+/**
+ * 4b. Project Horizontal Carousel (Arrows + Mouse Drag)
+ */
+function initProjectCarousel() {
+  const track = document.getElementById('projects-grid');
+  const prevBtn = document.getElementById('projects-prev');
+  const nextBtn = document.getElementById('projects-next');
+
+  if (!track || !prevBtn || !nextBtn) return;
+
+ const getStepSize = () => {
+    const firstVisible = track.querySelector('.project-sleeve:not(.is-hidden)');
+    return firstVisible ? firstVisible.offsetWidth + 20 : 280;
+  };
+
+  const updateNavState = () => {
+    const maxScroll = track.scrollWidth - track.clientWidth;
+    prevBtn.disabled = track.scrollLeft <= 4;
+    nextBtn.disabled = maxScroll <= 4 || track.scrollLeft >= maxScroll - 4;
+  };
+
+  prevBtn.addEventListener('click', () => {
+    track.scrollBy({ left: -getStepSize(), behavior: 'smooth' });
+  });
+
+  nextBtn.addEventListener('click', () => {
+    track.scrollBy({ left: getStepSize(), behavior: 'smooth' });
+  });
+
+  // Hỗ trợ giữ chuột trái kéo ngang trên Desktop
+  let isDown = false;
+  let hasDragged = false;
+  let startX = 0;
+  let startScrollLeft = 0;
+
+  track.addEventListener('mousedown', (e) => {
+    if (e.button !== 0) return;
+    isDown = true;
+    hasDragged = false;
+    startX = e.pageX;
+    startScrollLeft = track.scrollLeft;
+    track.classList.add('is-dragging');
+  });
+
+  window.addEventListener('mousemove', (e) => {
+    if (!isDown) return;
+    const dx = e.pageX - startX;
+    if (Math.abs(dx) > 6) hasDragged = true;
+    track.scrollLeft = startScrollLeft - dx * 1.35;
+  });
+
+  window.addEventListener('mouseup', () => {
+    if (!isDown) return;
+    isDown = false;
+    track.classList.remove('is-dragging');
+  });
+
+  // Ngăn mở nhầm link Detail khi người dùng đang kéo chuột lướt card
+  track.addEventListener(
+    'click',
+    (e) => {
+      if (hasDragged) {
+        e.preventDefault();
+        e.stopPropagation();
+        hasDragged = false;
+      }
+    },
+    true
+  );
+
+  track.addEventListener('scroll', updateNavState, { passive: true });
+  window.addEventListener('resize', updateNavState);
+  updateNavState();
 }
 
 /**
