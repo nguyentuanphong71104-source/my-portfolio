@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PORTFOLIO — Nguyen Tuan Phong</title>
+  <meta name="description"
+    content="Portfolio của Nguyen Tuan Phong — Marketing &amp; Brand Management, Graphic, E-commerce &amp; Branding Design theo phong cách Dark Frosted Glassmorphism." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <!-- Ambient Background Layers -->
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+    <div class="noise-overlay"></div>
+    <div class="grid-vignette"></div>
+  </div>
+
+  <!-- Floating Frosted Navigation -->
+  <header class="site-header" id="site-header">
+    <nav class="nav-pill" aria-label="Điều hướng chính">
+      <a href="#cover" class="nav-brand">
+        <span class="brand-dot"></span>
+        <span class="mono-tag">PORTFOLIO // 2026</span>
+      </a>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#cover" class="nav-link active">PORTFOLIO</a></li>
+        <li><a href="#about" class="nav-link">ABOUT ME</a></li>
+        <li><a href="#projects" class="nav-link">PROJECTS</a></li>
+        <li><a href="#expertise" class="nav-link">EXPERTISE</a></li>
+        <li><a href="#contact" class="nav-link">CONTACT</a></li>
+      </ul>
+
+      <a href="#contact" class="nav-cta">
+        <span class="status-pulse"></span>
+        <span>Available for Work</span>
+      </a>
+
+      <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Mở menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         SECTION 1: PORTFOLIO COVER (HERO DOSSIER COVER)
+         ========================================================= -->
+    <section id="cover" class="hero-section">
+      <div class="hero-container">
+        <!-- Left Context Info -->
+        <div class="hero-editorial">
+          <h1 class="hero-title hero-title-upper">PORTFOLIO</h1>
+
+          <p class="hero-greeting">Hi, I'm Phong!</p>
+          <p class="hero-subtitle">
+            Marketing &amp; Brand Management student at the University of Commerce, with hands-on experience
+            in creative graphic, e-commerce design, and branding applications.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn-glass-primary">
+              <span>Explore</span>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M8 3.5V12.5M8 12.5L4 8.5M8 12.5L12 8.5" stroke="currentColor" stroke-width="1.5"
+                  stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+            <a href="#about" class="btn-glass-ghost">
+              <span>About Me</span>
+            </a>
+          </div>
+
+          <div class="hero-meta-strip">
+            <div class="meta-cell">
+              <span class="meta-label">LOCATION</span>
+              <span class="meta-val">Ha Noi</span>
+            </div>
+            <div class="meta-cell">
+              <span class="meta-label">MAJOR</span>
+              <span class="meta-val">Graphic Design</span>
+            </div>
+            <div class="meta-cell">
+              <span class="meta-label">STATUS</span>
+              <span class="meta-val highlight-ice">Open to Projects</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Visual: Frosted Folder Cover + Clipped Polaroid -->
+        <div class="dossier-stage" id="dossier-stage">
+          <div class="dossier-wrapper" id="dossier-card">
+            <!-- Stacked Paper Sheets Behind the Frosted Cover -->
+            <div class="paper-sheet sheet-back-1" aria-hidden="true"></div>
+            <div class="paper-sheet sheet-back-2" aria-hidden="true"></div>
+            <div class="folder-tab-right" aria-hidden="true">
+              <span>01 / PROFILE</span>
+            </div>
+
+            <!-- Metallic Paperclip (Top-Left) -->
+            <div class="hardware-paperclip" aria-hidden="true">
+              <svg viewBox="0 0 46 110" fill="none">
+                <defs>
+                  <linearGradient id="clipChrome" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#F5FAFC" />
+                    <stop offset="35%" stop-color="#9EB2BC" />
+                    <stop offset="65%" stop-color="#4A5D66" />
+                    <stop offset="100%" stop-color="#E1F0F4" />
+                  </linearGradient>
+                </defs>
+                <path
+                  d="M12 36V18C12 10.268 18.268 4 26 4C33.732 4 40 10.268 40 18V82C40 93.046 31.046 102 20 102C8.954 102 4 93.046 4 82V28C4 21.373 9.373 16 16 16C22.627 16 28 21.373 28 28V74"
+                  stroke="url(#clipChrome)" stroke-width="3.2" stroke-linecap="round" />
+              </svg>
+            </div>
+
+            <!-- Clipped Polaroid ID Photo on Top-Left of Cover -->
+            <div class="polaroid-clip" aria-label="Ảnh chân dung Nguyen Tuan Phong">
+              <div class="polaroid-photo-slot">
+                <svg viewBox="0 0 120 140" fill="none" class="polaroid-fallback-svg" aria-hidden="true">
+                  <rect width="120" height="140" fill="#B6BDC2" />
+                  <circle cx="60" cy="52" r="22" fill="#2A3E4C" opacity="0.72" />
+                  <path d="M22 140C22 108 38 92 60 92C82 92 98 108 98 140" fill="#183446" />
+                  <path d="M47 92L60 112L73 92" fill="#0E171D" />
+                </svg>
+                <img src="assets/avatar.jpg" alt="Nguyen Tuan Phong" onerror="this.remove()" />
+              </div>
+            </div>
+
+            <!-- Main Translucent Frosted Folder Cover -->
+            <div class="frosted-cover">
+              <!-- Spine Ridges on Left -->
+              <div class="cover-spine" aria-hidden="true">
+                <span class="spine-ridge"></span>
+                <span class="spine-ridge"></span>
+              </div>
+
+              <!-- Inner Document Silhouette Visible Through Frost -->
+              <div class="inner-doc-ghost" aria-hidden="true">
+                <div class="ghost-block ghost-rect"></div>
+                <div class="ghost-lines">
+                  <span></span><span></span><span></span><span></span>
+                </div>
+              </div>
+
+              <!-- Dynamic Mouse Sheen Overlay -->
+              <div class="cover-sheen" id="cover-sheen" aria-hidden="true"></div>
+
+              <!-- Cover Content -->
+              <div class="cover-content cover-content-bottom">
+                <div class="cover-identity-block">
+                  <div class="cover-kicker">NGUYEN TUAN PHONG</div>
+                  <div class="cover-submeta">
+                    <span>PORTFOLIO</span>
+                    <span>HANOI · 2026</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Metallic & Matte Black Binder Clip (Right Edge) -->
+            <div class="hardware-binderclip" aria-hidden="true">
+              <div class="binder-wire"></div>
+              <div class="binder-body">
+                <span class="binder-highlight"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scroll Indicator -->
+      <a href="#about" class="scroll-cue" aria-label="Cuộn xuống phần About Me">
+        <span class="scroll-line"></span>
+        <span class="mono-tag">SCROLL DOWN</span>
+      </a>
+    </section>
+
+    <!-- =========================================================
+         SECTION 2: ABOUT ME (DOSSIER PROFILE)
+         ========================================================= -->
+    <section id="about" class="section-block">
+      <div class="section-container">
+        <div class="section-header">
+          <div class="section-index mono-tag">SECTION // 01</div>
+          <h2 class="section-title">ABOUT ME</h2>
+          <p class="section-lead">
+            Combining strategic marketing thinking with creative visual design to build impactful brand experiences.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <!-- Left Frosted Dossier Card: Portrait & Identity -->
+          <div class="glass-panel about-profile-card reveal">
+            <div class="panel-pin" aria-hidden="true"></div>
+            <div class="profile-frame">
+              <div class="profile-silhouette">
+                <svg viewBox="0 0 280 320" fill="none" class="portrait-svg" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="portraitGlow" x1="0" y1="0" x2="280" y2="320" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#9BE0EE" stop-opacity="0.32" />
+                      <stop offset="55%" stop-color="#2B5866" stop-opacity="0.22" />
+                      <stop offset="100%" stop-color="#0B161B" stop-opacity="0.78" />
+                    </linearGradient>
+                  </defs>
+                  <rect width="280" height="320" rx="14" fill="url(#portraitGlow)" />
+                  <rect x="44" y="26" width="192" height="252" rx="4" fill="#AEB5BA" opacity="0.88" />
+                  <circle cx="140" cy="118" r="38" fill="#2A3E4C" opacity="0.72" />
+                  <path d="M74 278C74 226 102 198 140 198C178 198 206 226 206 278" fill="#183446" />
+                  <path d="M118 198L140 232L162 198" fill="#0E171D" />
+                </svg>
+                <div class="profile-photo-box">
+                  <img src="assets/avatar.jpg" alt="Nguyen Tuan Phong" class="profile-real-img"
+                    onerror="this.parentElement.remove()" />
+                </div>
+                <div class="profile-overlay-tag mono-tag">ID // NTP-2026</div>
+              </div>
+            </div>
+
+            <div class="profile-details">
+              <h3 class="profile-name">NGUYEN TUAN PHONG</h3>
+              <p class="profile-role">Graphic Designer</p>
+
+              <ul class="profile-specs">
+                <li>
+                  <span class="spec-k">EXPERIENCE</span>
+                  <span class="spec-v">2+ Years</span>
+                </li>
+                <li>
+                  <span class="spec-k">LANGUAGES</span>
+                  <span class="spec-v">Vietnamese, English</span>
+                </li>
+                <li>
+                  <span class="spec-k">EDUCATION</span>
+                  <span class="spec-v">Brand Marketing</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Right Frosted Panels: Story, 2 Stat Boxes & Timeline -->
+          <div class="about-content-col">
+            <div class="glass-panel about-bio-card reveal">
+              <div class="card-header-line">
+                <span class="mono-tag">OVERVIEW //</span>
+                <span class="glass-chip">DESIGN + BRANDING</span>
+              </div>
+              <p>
+                As a Marketing &amp; Brand Management student and <strong>Graphic Designer</strong>, I bring hands-on
+                experience across brand identity, e-commerce visuals, social media campaign posts, and print/POSM
+                production.
+              </p>
+
+              <div class="stats-row stats-row-2">
+                <div class="stat-box">
+                  <span class="stat-number">100+</span>
+                  <span class="stat-label">Creative Projects</span>
+                </div>
+                <div class="stat-box">
+                  <span class="stat-number">98%</span>
+                  <span class="stat-label">Client Satisfaction</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="glass-panel about-timeline-card reveal">
+              <div class="card-header-line">
+                <span class="mono-tag">EXPERIENCE //</span>
+              </div>
+              <div class="timeline-list">
+                <div class="timeline-item">
+                  <span class="tl-year mono-tag">7/2025 — 5/2026</span>
+                  <div class="tl-body">
+                    <h4>Teady l Kitchen & Bathroom Equipment</h4>
+                    <p>Created product visuals for e-commerce, social media, and brand communication channels.</p>
+                  </div>
+                </div>
+                <div class="timeline-item">
+                  <span class="tl-year mono-tag">1/2024 — 7/2025</span>
+                  <div class="tl-body">
+                    <h4>Oras Studio l Amazon Storefront & Visual Content</h4>
+                    <p>Designed Listing and A+ contents for 20+ Amazon sellers, ensuring visual consistency and alignment with brand identity.
+                    </p>
+                  </div>
+                </div>
+                <div class="timeline-item">
+                  <span class="tl-year mono-tag">1/2024 — 5/2024</span>
+                  <div class="tl-body">
+                    <h4>Mingjiang l Industrial Cleaning Products</h4>
+                    <p>Collaborated on the development of visual concepts and content for products in the household goods category.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 3: FEATURED PROJECTS
+         ========================================================= -->
+    <section id="projects" class="section-block">
+      <div class="section-container">
+        <div class="section-header header-split">
+          <div>
+            <div class="section-index mono-tag">SECTION // 02</div>
+            <h2 class="section-title">Featured <span class="ice-muted">Projects</span></h2>
+            <p class="section-lead">
+              Selected design works and visual systems crafted across branding, e-commerce, and digital media.
+            </p>
+          </div>
+
+          <!-- Filter Tabs -->
+          <div class="filter-bar" role="tablist" aria-label="Lọc dự án theo danh mục">
+            <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
+            <button class="filter-btn" data-filter="branding" role="tab" aria-selected="false">Branding</button>
+            <button class="filter-btn" data-filter="ecommerce" role="tab" aria-selected="false">E-commerce</button>
+            <button class="filter-btn" data-filter="social" role="tab" aria-selected="false">Social</button>
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projects-grid">
+          <!-- Project 1 -->
+          <article class="project-sleeve reveal" data-category="ecommerce" data-project-id="0">
+            <div class="sleeve-backing" aria-hidden="true"></div>
+            <div class="glass-panel project-card">
+              <div class="project-thumb thumb-cyan">
+                <div class="thumb-art">
+                  <div class="art-glass-folder">
+                    <div class="art-line"></div>
+                    <div class="art-circle"></div>
+                  </div>
+                </div>
+                <!-- Thay ảnh minh họa dự án 01 tại src=""assets\2894d324-128e-404e-895d-4ce952fe7b73.jfif"" -->
+                <img src="assets/2894d324-128e-404e-895d-4ce952fe7b73.jfif" alt="PROJECT 01 — Branding &amp; Visual Identity" class="project-thumb-img" onerror="this.remove()" />
+              </div>
+
+              <div class="project-body">
+                <h3 class="project-title">SHOPPEE LISTING - ERGONOMIC PILLOW</h3>
+                <p class="project-desc">E-Commerce</p>
+                <!-- Gắn link Behance của dự án 01 vào href bên dưới -->
+                <a class="project-open-btn" href="https://www.behance.net/gallery/255705647/INFLATED-POOL-TABLE-AMAZON-LISTINGA-DESIGN" target="_blank" rel="noopener noreferrer">
+                  <span>Detail</span>
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                      stroke-linejoin="round" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="project-sleeve reveal" data-category="ecommerce" data-project-id="1">
+            <div class="sleeve-backing" aria-hidden="true"></div>
+            <div class="glass-panel project-card">
+              <div class="project-thumb thumb-slate">
+                <div class="thumb-art">
+                  <div class="art-dashboard">
+                    <div class="art-bar b1"></div>
+                    <div class="art-bar b2"></div>
+                    <div class="art-bar b3"></div>
+                  </div>
+                </div>
+                <!-- Thay ảnh minh họa dự án 02 tại src="assets/project-2.jpg" -->
+                <img src="assets/361c792c-58a0-436c-9462-95cff2cf0bb0.jfif" alt="PROJECT 02 — E-commerce &amp; Storefront Design" class="project-thumb-img" onerror="this.remove()" />
+              </div>
+
+              <div class="project-body">
+                <h3 class="project-title">AMAZON LISTING - DESK LAMP</h3>
+                <p class="project-desc">E-commerce</p>
+                <!-- Gắn link Behance của dự án 02 vào href bên dưới -->
+                <a class="project-open-btn" href="https://www.behance.net/gallery/227616033/AMAZON-IMAGES-TABLE-LAMP" target="_blank" rel="noopener noreferrer">
+                  <span>Detail</span>
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                      stroke-linejoin="round" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="project-sleeve reveal" data-category="social" data-project-id="2">
+            <div class="sleeve-backing" aria-hidden="true"></div>
+            <div class="glass-panel project-card">
+              <div class="project-thumb thumb-ice">
+                <div class="thumb-art">
+                  <div class="art-orb-ring">
+                    <div class="orb-core"></div>
+                  </div>
+                </div>
+                <!-- Thay ảnh minh họa dự án 03 tại src="assets/project-3.jpg" -->
+                <img src="assets/ae1923b5-8bde-4429-af73-f3bc8212e942.png" alt="PROJECT 03 — Brand &amp; Packaging System" class="project-thumb-img" onerror="this.remove()" />
+              </div>
+
+              <div class="project-body">
+                <h3 class="project-title">DOMICA WEBSITE BANNER</h3>
+                <p class="project-desc">Social media</p>
+                <!-- Gắn link Behance của dự án 03 vào href bên dưới -->
+                <a class="project-open-btn" href="https://www.behance.net/gallery/245622177/DOMICA-POSTER" target="_blank" rel="noopener noreferrer">
+                  <span>Detail</span>
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                      stroke-linejoin="round" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 4 -->
+          <article class="project-sleeve reveal" data-category="social" data-project-id="3">
+            <div class="sleeve-backing" aria-hidden="true"></div>
+            <div class="glass-panel project-card">
+              <div class="project-thumb thumb-deep">
+                <div class="thumb-art">
+                  <div class="art-nodes">
+                    <span></span><span></span><span></span>
+                  </div>
+                </div>
+                <!-- Thay ảnh minh họa dự án 04 tại src="assets/project-4.jpg" -->
+                <img src="assets/6902f81b-c17b-4952-a9f5-4aade742d4d3.png" alt="PROJECT 04 — Social Media &amp; POSM Campaign" class="project-thumb-img" onerror="this.remove()" />
+              </div>
+
+              <div class="project-body">
+                <h3 class="project-title">KITCHEN & BATHROOM EQUIPMENT POSTER</h3>
+                <p class="project-desc">Social Media</p>
+                <!-- Gắn link Behance của dự án 04 vào href bên dưới -->
+                <a class="project-open-btn" href="https://www.behance.net/gallery/245621455/TEADY-SOCIAL-POSTS" target="_blank" rel="noopener noreferrer">
+                  <span>Detail</span>
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                      stroke-linejoin="round" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 4: EXPERTISE & SKILLS
+         ========================================================= -->
+    <section id="expertise" class="section-block">
+      <div class="section-container">
+        <div class="section-header">
+          <div class="section-index mono-tag">SECTION // 03</div>
+          <h2 class="section-title">Expertise <span class="ice-muted">&amp; Skills</span></h2>
+          <p class="section-lead">
+            Core creative and marketing capabilities developed through academic training and real-world design
+            execution.
+          </p>
+        </div>
+
+        <div class="expertise-bento">
+          <!-- Pillar 1 -->
+          <div class="glass-panel expertise-card reveal">
+            <div class="exp-head">
+              <span class="exp-num mono-tag">01</span>
+              <span class="exp-icon" aria-hidden="true">◈</span>
+            </div>
+            <h3>Branding &amp; Visual Identity</h3>
+            <p>
+              Building cohesive brand systems, logos, typography hierarchies, and visual guidelines that strengthen
+              brand recognition across touchpoints.
+            </p>
+          </div>
+
+          <!-- Pillar 2 -->
+          <div class="glass-panel expertise-card reveal">
+            <div class="exp-head">
+              <span class="exp-num mono-tag">02</span>
+              <span class="exp-icon" aria-hidden="true">⌘</span>
+            </div>
+            <h3>E-commerce Design</h3>
+            <p>
+              Designing conversion-focused product visuals, storefront banners, key visual frames, and promotional
+              layouts tailored for online marketplaces.
+            </p>
+          </div>
+
+          <!-- Pillar 3 -->
+          <div class="glass-panel expertise-card reveal">
+            <div class="exp-head">
+              <span class="exp-num mono-tag">03</span>
+              <span class="exp-icon" aria-hidden="true">✦</span>
+            </div>
+            <h3>Social Media &amp; Campaign Posts</h3>
+            <p>
+              Crafting scroll-stopping social media visuals, seasonal campaign key visuals, and consistent content
+              templates aligned with marketing goals.
+            </p>
+          </div>
+
+          <!-- Pillar 4 -->
+          <div class="glass-panel expertise-card reveal">
+            <div class="exp-head">
+              <span class="exp-num mono-tag">04</span>
+              <span class="exp-icon" aria-hidden="true">◎</span>
+            </div>
+            <h3>Print &amp; POSM Design</h3>
+            <p>
+              Producing print-ready packaging, standees, brochures, and point-of-sale materials with precise color
+              profiles and production layout specs.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 5: GET IN TOUCH (CONTACT)
+         ========================================================= -->
+    <section id="contact" class="section-block contact-section">
+      <div class="section-container">
+        <div class="section-header">
+          <div class="section-index mono-tag">SECTION // 04</div>
+          <h2 class="section-title">GET IN TOUCH</h2>
+          <p class="section-lead">
+            Have a new product in mind or looking to elevate your digital brand identity? Drop a message via the brief below.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Left Direct Channels -->
+          <div class="glass-panel contact-info-card reveal">
+            <div class="card-header-line">
+              <span class="mono-tag">DIRECT CHANNEL //</span>
+            </div>
+
+            <h3 class="contact-headline">Let’s build beyond the standard.</h3>
+            <p class="contact-copy">
+              Responses within 24 business hours. Available for select freelance projects, Brand & Visual Design consulting, and creative roles.
+            </p>
+
+            <div class="contact-methods">
+              <div class="method-item">
+                <span class="method-label mono-tag">EMAIL</span>
+                <div class="method-row">
+                  <a href="mailto:nguyentuanphong71104@gmail.com"
+                    class="method-value">nguyentuanphong71104@gmail.com</a>
+                  <button class="copy-btn" type="button" data-copy="nguyentuanphong71104@gmail.com"
+                    aria-label="COPY EMAIL">
+                    COPY
+                  </button>
+                </div>
+              </div>
+
+              <div class="method-item">
+                <span class="method-label mono-tag">LOCATION</span>
+                <span class="method-value">HA NOI · GMT+7</span>
+              </div>
+            </div>
+
+            <div class="social-links">
+              <a href="https://behance.net" target="_blank" rel="noopener noreferrer" class="social-pill">Behance ↗</a>
+              <a href="https://dribbble.com" target="_blank" rel="noopener noreferrer" class="social-pill">Dribbble
+                ↗</a>
+              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-pill">LinkedIn
+                ↗</a>
+              <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-pill">Facebook
+                ↗</a>
+            </div>
+          </div>
+
+          <!-- Right Frosted Contact Form -->
+          <form class="glass-panel contact-form-card reveal" id="contact-form" novalidate>
+            <div class="card-header-line">
+              <span class="mono-tag">TRANSMISSION //</span>
+              <span class="glass-chip">ENCRYPTED FORM</span>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="sender-name">Full Name</label>
+                <input type="text" id="sender-name" name="name" placeholder="e.g., Alex Morgan" required />
+              </div>
+              <div class="form-group">
+                <label for="sender-email">Contact Email</label>
+                <input type="email" id="sender-email" name="email" placeholder="an@company.com" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="project-type">Project Scope</label>
+              <select id="project-type" name="type">
+                <option value="Branding & Visual Identity">Branding &amp; Visual Identity</option>
+                <option value="E-commerce Design">E-commerce &amp; Storefront Design</option>
+                <option value="Social & POSM">Social Media &amp; POSM Campaign</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="sender-message">Project Details</label>
+              <textarea id="sender-message" name="message" rows="4"
+                placeholder="Briefly describe your goals, scope, and estimated timeline..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn-glass-primary submit-btn">
+              <span>Send Project Brief</span>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M2 8L14 2L10 14L8 9L2 8Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" />
+              </svg>
+            </button>
+
+            <p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span class="mono-tag">PORTFOLIO // 2026 · © NGUYEN TUAN PHONG</span>
+      <a href="#cover" class="back-top mono-tag">BACK TO TOP ↑</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

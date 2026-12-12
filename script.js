@@ -1,0 +1,297 @@
+/* ==========================================================================
+   DARK FROSTED GLASSMORPHISM — PORTFOLIO INTERACTIONS
+   ========================================================================== */
+
+const PROJECT_DETAILS = [
+  {
+    code: 'PROJECT 01 // 2026',
+    title: 'PROJECT 01 — Branding & Visual Identity',
+    category: 'Branding · Brand Identity System',
+    challenge:
+      'Build a cohesive new brand identity across digital assets and physical collateral tailored to a young target audience.',
+    solution:
+      'Developed a logo system, minimalist Dark Frosted color palette, clear typographic hierarchy, and multi-touchpoint brand guidelines.',
+    impact:
+      'Strengthened brand consistency across communication channels and reduced turnaround time for marketing collateral production.',
+    tags: ['Brand Identity', 'Logo System', 'Typography', 'Brand Guideline']
+  },
+  {
+    code: 'PROJECT 02 // 2025',
+    title: 'PROJECT 02 — E-commerce & Storefront Design',
+    category: 'E-commerce · Digital Storefront & Product Visuals',
+    challenge:
+      'Increase click-through rates and product viewing duration on e-commerce platforms within a visually saturated category.',
+    solution:
+      'Redesigned product image frames, storefront hero banners, and visual benefit callouts structured around rapid scanning behavior.',
+    impact:
+      'Significantly elevated visual appeal and storefront credibility throughout peak promotional campaigns.',
+    tags: ['E-commerce Visual', 'Storefront Banner', 'Product Frame', 'Conversion UI']
+  },
+  {
+    code: 'PROJECT 03 // 2025',
+    title: 'PROJECT 03 — Brand & Packaging System',
+    category: 'Branding · Packaging & Unboxing Experience',
+    challenge:
+      'Convey a modern brand personality through packaging materials and a clean, memorable product information layout.',
+    solution:
+      'Paired a structured grid layout with minimalist frosted material accents, optimizing visibility for product names and labels.',
+    impact:
+      'Delivered a unified brand experience from in-store retail displays to social media visuals.',
+    tags: ['Packaging', 'Art Direction', 'Visual System', 'Print Ready']
+  },
+  {
+    code: 'PROJECT 04 // 2024',
+    title: 'PROJECT 04 — Social Media & POSM Campaign',
+    category: 'Social & POSM · Omnichannel Marketing Campaign',
+    challenge:
+      'Roll out a synchronized series of social media assets and in-store POSM materials while preserving the core Key Visual spirit.',
+    solution:
+      'Built an adaptable Key Visual system that scales seamlessly across formats, from social posts to standees, posters, and wobblers.',
+    impact:
+      'Ensured rapid campaign deployment and cohesive online-to-offline visuals across every customer touchpoint.',
+    tags: ['Key Visual', 'Social Campaign', 'POSM', 'Marketing Design']
+  }
+];
+
+document.addEventListener('DOMContentLoaded', () => {
+  initDossierTilt();
+  initNavigation();
+  initScrollReveal();
+  initProjectFilters();
+  initProjectModal();
+  initContactActions();
+});
+
+/**
+- 1. Interactive 3D Tilt & Specular Sheen on the Hero Frosted Cover
+ */
+function initDossierTilt() {
+  const stage = document.getElementById('dossier-stage');
+  const card = document.getElementById('dossier-card');
+  const sheen = document.getElementById('cover-sheen');
+
+  if (!stage || !card || !sheen) return;
+
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReduced) return;
+
+  stage.addEventListener('mousemove', (e) => {
+    const rect = card.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width;
+    const y = (e.clientY - rect.top) / rect.height;
+
+    const clampedX = Math.max(0, Math.min(1, x));
+    const clampedY = Math.max(0, Math.min(1, y));
+
+    const rotateY = (clampedX - 0.5) * 14;
+    const rotateX = (0.5 - clampedY) * 12;
+
+    card.style.transform = `rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
+    sheen.style.background = `radial-gradient(circle at ${(clampedX * 100).toFixed(1)}% ${(clampedY * 100).toFixed(1)}%, rgba(235, 252, 255, 0.34) 0%, rgba(130, 206, 224, 0.1) 32%, transparent 62%)`;
+  });
+
+  stage.addEventListener('mouseleave', () => {
+    card.style.transform = 'rotateX(0deg) rotateY(0deg)';
+    sheen.style.background = 'radial-gradient(circle at 30% 25%, rgba(235, 252, 255, 0.24) 0%, transparent 58%)';
+  });
+}
+
+/**
+- 2. Navigation ScrollSpy & Mobile Drawer Toggle
+ */
+function initNavigation() {
+  const menuBtn = document.getElementById('mobile-menu-btn');
+  const navLinks = document.getElementById('nav-links');
+  const links = document.querySelectorAll('.nav-link');
+  const sections = document.querySelectorAll('main > section[id]');
+
+  if (menuBtn && navLinks) {
+    menuBtn.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('is-open');
+      menuBtn.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    links.forEach((link) => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('is-open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+
+  if (!sections.length) return;
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const id = entry.target.getAttribute('id');
+        links.forEach((link) => {
+          const isMatch = link.getAttribute('href') === `#${id}`;
+          link.classList.toggle('active', isMatch);
+        });
+      });
+    },
+    { rootMargin: '-40% 0px -50% 0px' }
+  );
+
+  sections.forEach((sec) => observer.observe(sec));
+}
+
+/**
+- 3. Scroll Reveal for Glass Panels
+ */
+function initScrollReveal() {
+  const revealItems = document.querySelectorAll('.reveal');
+  if (!revealItems.length) return;
+
+  const observer = new IntersectionObserver(
+    (entries, obs) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          obs.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12 }
+  );
+
+  revealItems.forEach((item) => observer.observe(item));
+}
+
+/**
+- 4. Project Category Filters
+ */
+function initProjectFilters() {
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const cards = document.querySelectorAll('.project-sleeve');
+
+  if (!filterBtns.length || !cards.length) return;
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.filter;
+
+      filterBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-selected', String(active));
+      });
+
+      cards.forEach((card) => {
+        const match = target === 'all' || card.dataset.category === target;
+        card.classList.toggle('is-hidden', !match);
+      });
+    });
+  });
+}
+
+/**
+- 5. Project Detail Modal
+ */
+function initProjectModal() {
+  const modal = document.getElementById('project-modal');
+  const closeBtn = document.getElementById('modal-close');
+  const openBtns = document.querySelectorAll('button.project-open-btn');
+
+  if (!modal || !closeBtn) return;
+
+  const elCode = document.getElementById('modal-code');
+  const elTitle = document.getElementById('modal-title');
+  const elCategory = document.getElementById('modal-category');
+  const elChallenge = document.getElementById('modal-challenge');
+  const elSolution = document.getElementById('modal-solution');
+  const elImpact = document.getElementById('modal-impact');
+  const elTags = document.getElementById('modal-tags');
+
+  const openModal = (index) => {
+    const data = PROJECT_DETAILS[index];
+    if (!data) return;
+
+    elCode.textContent = data.code;
+    elTitle.textContent = data.title;
+    elCategory.textContent = data.category;
+    elChallenge.textContent = data.challenge;
+    elSolution.textContent = data.solution;
+    elImpact.textContent = data.impact;
+    elTags.innerHTML = data.tags.map((tag) => `<span>${tag}</span>`).join('');
+
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  };
+
+  const closeModal = () => {
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  };
+
+  openBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const sleeve = btn.closest('.project-sleeve');
+      const idx = Number(sleeve?.dataset.projectId ?? -1);
+      openModal(idx);
+    });
+  });
+
+  closeBtn.addEventListener('click', closeModal);
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal.classList.contains('is-open')) {
+      closeModal();
+    }
+  });
+}
+
+/**
+- 6. Copy Email & Contact Form Handling
+ */
+function initContactActions() {
+  const copyBtn = document.querySelector('.copy-btn');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', async () => {
+      const value = copyBtn.dataset.copy;
+      if (!value) return;
+      try {
+        await navigator.clipboard.writeText(value);
+        copyBtn.textContent = 'Copied ✓';
+        setTimeout(() => {
+          copyBtn.textContent = 'Copy';
+        }, 2000);
+      } catch {
+        copyBtn.textContent = value;
+      }
+    });
+  }
+
+  const form = document.getElementById('contact-form');
+  const feedback = document.getElementById('form-feedback');
+  if (!form || !feedback) return;
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = form.name.value.trim();
+    const email = form.email.value.trim();
+    const message = form.message.value.trim();
+
+    if (!name || !email || !message) {
+      feedback.textContent = 'Please fill in your full name, email address, and project details.';
+      feedback.classList.add('is-error');
+      return;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      feedback.textContent = 'Please enter a valid email address.';
+      feedback.classList.add('is-error');
+      return;
+    }
+
+    feedback.classList.remove('is-error');
+    feedback.textContent = `Thank you, ${name}! Your project brief has been received. I will get back to you within 24 hours.`;
+    form.reset();
+  });
+}
