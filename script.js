@@ -60,6 +60,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initScrollReveal();
   initProjectFilters();
   initProjectCarousel();
+  initProjectCardsTilt();
+  initStatCounters();
   initProjectModal();
   initContactActions();
 });
@@ -463,4 +465,106 @@ function initContactActions() {
     feedback.textContent = `Thank you, ${name}! Your project brief has been received. I will get back to you within 24 hours.`;
     form.reset();
   });
+}
+/**
+ * 7. Micro 3D Tilt & Specular Glow on Project Cards
+ */
+function initProjectCardsTilt() {
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isTouchDevice = window.matchMedia('(pointer: coarse)').matches;
+  if (prefersReduced || isTouchDevice) return;
+
+  const sleeves = document.querySelectorAll('.project-sleeve');
+  if (!sleeves.length) return;
+
+  sleeves.forEach((sleeve) => {
+    const card = sleeve.querySelector('.project-card');
+    const backing = sleeve.querySelector('.sleeve-backing');
+    if (!card) return;
+
+    sleeve.addEventListener('mousemove', (e) => {
+      const rect = sleeve.getBoundingClientRect();
+      const x = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      const y = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+
+      const rotateY = (x - 0.5) * 11; // Nghiêng trái/phải tối đa ±5.5deg
+      const rotateX = (0.5 - y) * 11; // Nghiêng lên/xuống tối đa ±5.5deg
+
+      card.style.setProperty('--rx', `${rotateX.toFixed(2)}deg`);
+      card.style.setProperty('--ry', `${rotateY.toFixed(2)}deg`);
+      card.style.setProperty('--mx', `${(x * 100).toFixed(1)}%`);
+      card.style.setProperty('--my', `${(y * 100).toFixed(1)}%`);
+
+      if (backing) {
+        const shiftX = (0.5 - x) * 8;
+        const shiftY = (0.5 - y) * 8;
+        backing.style.transform = `translate(${shiftX.toFixed(1)}px, ${shiftY.toFixed(1)}px) rotate(2deg)`;
+      }
+    });
+
+    sleeve.addEventListener('mouseleave', () => {
+      card.style.setProperty('--rx', '0deg');
+      card.style.setProperty('--ry', '0deg');
+      if (backing) {
+        backing.style.transform = '';
+      }
+    });
+  });
+}
+
+/**
+ * 8. Animated Number Counter on Scroll (About Stats)
+ */
+function initStatCounters() {
+  const statNumbers = document.querySelectorAll('.stat-number');
+  if (!statNumbers.length) return;
+
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReduced) return;
+
+  const animateValue = (el) => {
+    const rawText = el.textContent.trim();
+    const match = rawText.match(/^([^\d.-]*)([\d.,]+)(.*)$/);
+    if (!match) return;
+
+    const prefix = match[1];
+    const target = parseFloat(match[2].replace(/,/g, ''));
+    const suffix = match[3];
+    const decimals = (match[2].split('.')[1] || '').length;
+    const duration = 1400; // Thời gian chạy số: 1.4 giây
+    const startTime = performance.now();
+
+    const step = (now) => {
+      const progress = Math.min((now - startTime) / duration, 1);
+      // Ease-out cubic: chạy nhanh lúc đầu và chậm dần khi chạm đích
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const current = target * eased;
+
+      const formatted =
+        decimals > 0 ? current.toFixed(decimals) : Math.round(current).toLocaleString('en-US');
+
+      el.textContent = `${prefix}${formatted}${suffix}`;
+
+      if (progress < 1) {
+        requestAnimationFrame(step);
+      } else {
+        el.textContent = rawText;
+      }
+    };
+
+    requestAnimationFrame(step);
+  };
+
+  const observer = new IntersectionObserver(
+    (entries, obs) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        animateValue(entry.target);
+        obs.unobserve(entry.target);
+      });
+    },
+    { threshold: 0.45 }
+  );
+
+  statNumbers.forEach((num) => observer.observe(num));
 }
