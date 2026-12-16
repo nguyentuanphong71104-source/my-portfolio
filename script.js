@@ -685,9 +685,9 @@ const I18N_DICTIONARY = {
     'exp.c3Title': 'Ấn phẩm Social & Chiến dịch',
     'exp.c3Desc':
       'Sáng tạo ấn phẩm mạng xã hội thu hút ánh nhìn, Key Visual chiến dịch theo mùa và hệ thống template đồng nhất với mục tiêu marketing.',
-    'exp.c4Title': 'Thiết kế In ấn & POSM',
+    'exp.c4Title': 'Hậu Kỳ & Ghép Ảnh',
     'exp.c4Desc':
-      'Triển khai bao bì, standee, brochure và vật phẩm trưng bày tại điểm bán chuẩn hệ màu in ấn và thông số kỹ thuật sản xuất.',
+      'Cắt ghép hậu kỳ chuyên sâu, xử lý ánh sáng, phối màu và retouch sản phẩm sắc nét để tạo ra các Key Visual và hình ảnh thương mại ấn tượng.',
     'contact.title': 'LIÊN HỆ HỢP TÁC',
     'contact.lead':
       'Bạn đang ấp ủ sản phẩm mới hoặc muốn nâng tầm hình ảnh thương hiệu số? Hãy gửi thông tin qua biểu mẫu bên dưới.',
