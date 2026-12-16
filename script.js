@@ -466,7 +466,15 @@ function initContactActions() {
     feedback.textContent = `Thank you, ${name}! Your project brief has been received. I will get back to you within 24 hours.`;
     form.reset();
   });
-}
+// Tự động chọn sẵn gói dịch vụ khi bấm nút ở Section Pricing
+  const scopeSelect = document.getElementById('project-type');
+  document.querySelectorAll('[data-select-scope]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (scopeSelect) {
+        scopeSelect.value = btn.dataset.selectScope;
+      }
+    });
+  });
 /**
  * 7. Micro 3D Tilt & Specular Glow on Project Cards
  */
