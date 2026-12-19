@@ -475,6 +475,7 @@ function initContactActions() {
       }
     });
   });
+}
 /**
  * 7. Micro 3D Tilt & Specular Glow on Project Cards
  */
