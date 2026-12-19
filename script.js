@@ -629,7 +629,7 @@ const I18N_DICTIONARY = {
     'exp.c3Title': 'Social Media & Campaign Posts',
     'exp.c3Desc':
       'Crafting scroll-stopping social media visuals, seasonal campaign key visuals, and consistent content templates aligned with marketing goals.',
-    'exp.c4Title': 'Print & POSM Design',
+    'exp.c4Title': 'Photo Manipulation',
     'exp.c4Desc':
       'Producing print-ready packaging, standees, brochures, and point-of-sale materials with precise color profiles and production layout specs.',
    'price.title': 'Service <span class="ice-muted">Packages</span>',
